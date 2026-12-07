@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - "feature/**"
+    tags:
+      - "v*"
   pull_request:
 
 permissions:
@@ -45,6 +47,9 @@ jobs:
 
   macos:
     name: macOS POSIX checks
+    if: >-
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: macos-latest
     steps:
       - name: Check out
