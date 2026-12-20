@@ -1,5 +1,7 @@
 # deepsearch-axi
 
+[![PyPI](https://img.shields.io/pypi/v/deepsearch-axi)](https://pypi.org/project/deepsearch-axi/)
+
 Agent-native CLI for DeepSeek web search and page fetch with compact TOON output.
 
 `deepsearch-axi` is a small Python 3.11+ command-line tool for agents and operators. It sends exactly one authenticated JSON request to DeepSeek's native search or fetch tool endpoint, then prints one compact TOON document on stdout. It never prompts, never writes anything except the document to stdout, and never follows redirects or retries a request.
@@ -8,7 +10,7 @@ There are no coding-agent hooks, plugins, sessions, or setup command. Agents use
 
 ## Install
 
-Install it from PyPI with `uv`:
+Install it from [PyPI](https://pypi.org/project/deepsearch-axi/) with `uv`:
 
 ```sh
 uv tool install deepsearch-axi
