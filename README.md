@@ -1,5 +1,7 @@
 # deepsearch-axi
 
+[![PyPI](https://img.shields.io/pypi/v/deepsearch-axi)](https://pypi.org/project/deepsearch-axi/)
+
 Agent-native CLI for DeepSeek web search and page fetch with compact TOON output.
 
 `deepsearch-axi` is a small Python 3.11+ command-line tool for agents and operators. It sends exactly one authenticated JSON request to DeepSeek's native search or fetch tool endpoint, then prints one compact TOON document on stdout. It never prompts, never writes anything except the document to stdout, and never follows redirects or retries a request.
@@ -8,7 +10,7 @@ There are no coding-agent hooks, plugins, sessions, or setup command. Agents use
 
 ## Install
 
-Install it from PyPI with `uv`:
+Install it from [PyPI](https://pypi.org/project/deepsearch-axi/) with `uv`:
 
 ```sh
 uv tool install deepsearch-axi
@@ -119,5 +121,5 @@ Every `v*` tag push runs `.github/workflows/release.yml`. It checks that the tag
 A stable tag such as `v0.2.1` is marked Latest; any other tag, such as `v0.3.0rc1`, is published as a pre-release. Re-running the workflow for an existing release refreshes its assets and title without changing the Latest badge.
 
 Stable tags also publish the built sdist and wheel to PyPI through Trusted Publishing, so no PyPI token is stored in the repository.
-That job runs in the `pypi` GitHub Actions environment and authenticates with a short-lived OIDC token, which must match the pending trusted publisher configured for this repository, the `release.yml` workflow file, and the `pypi` environment on pypi.org; the first stable tag to publish creates the project there.
+That job runs in the `pypi` GitHub Actions environment and authenticates with a short-lived OIDC token, which must match the trusted publisher configured for this repository, the `release.yml` workflow file, and the `pypi` environment on pypi.org.
 A tag outside that publisher fails at the publish step. Pre-release tags never publish to PyPI. PyPI does not allow an uploaded version to be replaced, so each release needs a version bump in `pyproject.toml` before tagging, and re-running a tag whose files are already on PyPI skips them instead of failing.
